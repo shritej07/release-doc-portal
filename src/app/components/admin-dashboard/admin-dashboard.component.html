@@ -1,0 +1,105 @@
+<div class="container">
+
+  <div class="d-flex justify-content-between mb-4">
+    <h3>Admin Dashboard</h3>
+    <button class="btn btn-outline-danger" (click)="logout()">Logout</button>
+  </div>
+
+  <!-- Project Buttons -->
+  <div class="card shadow p-4 mb-4">
+    <h5>Select Project</h5>
+
+    <button class="btn btn-primary me-2 mt-2" (click)="goToProject('ibo')">
+      IBO
+    </button>
+
+    <button class="btn btn-primary me-2 mt-2" (click)="goToProject('aguidef')">
+      AGUIDEF
+    </button>
+  </div>
+
+  <!-- History Section -->
+  <div class="card shadow p-4">
+
+    <div class="row g-3 align-items-end mb-3">
+
+      <div class="col-md-3">
+        <label class="form-label">Project</label>
+        <select class="form-select"
+                [(ngModel)]="selectedProjectFilter"
+                (change)="applyFilters()">
+          <option value="all">All</option>
+          <option value="ibo">IBO</option>
+          <option value="aguidef">AGUIDEF</option>
+        </select>
+      </div>
+
+      <div class="col-md-3">
+        <label class="form-label">Search (Release / SNOW)</label>
+        <input type="text"
+               class="form-control"
+               [(ngModel)]="searchText"
+               (input)="applyFilters()"
+               placeholder="Search...">
+      </div>
+
+      <div class="col-md-2">
+        <label class="form-label">Start Date</label>
+        <input type="date"
+               class="form-control"
+               [(ngModel)]="startDate"
+               (change)="applyFilters()">
+      </div>
+
+      <div class="col-md-2">
+        <label class="form-label">End Date</label>
+        <input type="date"
+               class="form-control"
+               [(ngModel)]="endDate"
+               (change)="applyFilters()">
+      </div>
+
+      <div class="col-md-2">
+        <button class="btn btn-success w-100"
+                (click)="exportCSV()">
+          Export CSV
+        </button>
+      </div>
+
+    </div>
+
+    <table class="table table-striped mt-3" *ngIf="filteredHistory.length > 0">
+      <thead>
+        <tr>
+          <th>Project</th>
+          <th>Release</th>
+          <th>SNOW</th>
+          <th>Date</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of filteredHistory; let i = index">
+          <td class="text-uppercase fw-semibold">
+            {{ item.project }}
+          </td>
+          <td>{{ item.release }}</td>
+          <td>{{ item.snow }}</td>
+          <td>{{ item.date }}</td>
+          <td>
+            <button class="btn btn-sm btn-danger"
+                    (click)="deleteEntry(i)">
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="filteredHistory.length === 0" class="text-muted mt-3">
+      No documents found.
+    </div>
+
+  </div>
+
+</div>
